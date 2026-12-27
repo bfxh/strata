@@ -84,8 +84,8 @@ pub fn run_render_bench(frames: u32) -> Option<BenchReport> {
     gpu.set_mesh(&device, &queue, &mesh.vertices(), &mesh.indices());
     gpu.configure_layers(&device, params.layers as usize, params.res);
     gpu.resize(&device, 1280, 720);
-    for i in 0..params.layers as usize {
-        gpu.upload_layer(&queue, i, &clip.heights[i]);
+    for (i, heights) in clip.heights.iter().enumerate().take(params.layers as usize) {
+        gpu.upload_layer(&queue, i, heights);
     }
     let cam = Cam3 {
         yaw: 0.6,
