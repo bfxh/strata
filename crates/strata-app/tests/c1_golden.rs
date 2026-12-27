@@ -109,8 +109,8 @@ fn render_scene() -> Option<(Vec<u8>, String)> {
     let mut gpu = TerrainGpu::new(&device, wgpu::TextureFormat::Rgba8Unorm);
     gpu.set_mesh(&device, &queue, &mesh.vertices(), &mesh.indices());
     gpu.configure_layers(&device, clip.specs().len(), 64);
-    for i in 0..clip.specs().len() {
-        gpu.upload_layer(&queue, i, &clip.heights[i]);
+    for (i, heights) in clip.heights.iter().enumerate().take(clip.specs().len()) {
+        gpu.upload_layer(&queue, i, heights);
     }
     gpu.resize(&device, SCENE_SIZE, SCENE_SIZE);
     let cam = Cam3 {
