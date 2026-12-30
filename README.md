@@ -1,8 +1,14 @@
-# Strata — Rust 地形工作台
+# Strata · Rust 程序化地形工作台
 
-地形类型软件：节点式程序化地形生成 + 侵蚀模拟 + 无级缩放实时渲染，
-Rust 内核（GPU-first），UI 走 iOS 26 Liquid Glass（磨砂玻璃）规范，
-Python 侧挂物理引擎/外部渲染管线。
+用同一套地形生成规则，从远处看山脉，再靠近地面看局部起伏。当前可以运行地形视口，观察镜头移动时不同精度的地形怎样衔接。
+
+```bash
+cargo run -p strata-app
+```
+
+**生成**决定一个位置的地形高度。**显示**决定此刻要画多细：多层 clipmap 在相机附近保留更多细节，远处用较粗的网格覆盖更大范围。移动镜头时，地形生成规则不需要跟着换。
+
+**侵蚀**会改变地形本身，例如让水流冲刷出沟谷。它列在 M2 计划中，不属于下方 M0–M1 的实测结果。节点编辑、界面风格和 Python 桥的设计也分别列在文档里，具体进度见[现状](#现状)。
 
 ## 文档索引
 
@@ -16,13 +22,9 @@ Python 侧挂物理引擎/外部渲染管线。
 | [06-ci-cd-gates.md](docs/06-ci-cd-gates.md) | 严苛 CI/CD 门禁线（含变异门与 golden image） |
 | [07-roadmap.md](docs/07-roadmap.md) | 里程碑：先把地形搞好，再搞其他 |
 
-## 一句话定位
-
-> Gaea 的速度 + Houdini 的可编程性 + Blender 的免费，痛点对着 01 号文档逐条避开。
-
 ## 现状
 
-- 里程碑：M0–M1 已关账（多层 clipmap 漫游、位确定生成核、237fps@1280×720、RSS 243MB）；M2 侵蚀待启动
-- CI/CD：GitHub Actions 三平台矩阵（`cargo xtask gate` 全链 = 本地同一入口），门禁 9/14 建成且全部带负对照
-- 本地跑：`cargo run -p strata-app`（视口）｜`cargo xtask gate`（门线）｜`cargo run -p strata-app -- --bench-render 90`（性能自检）
+- 里程碑：M0–M1 已完成（多层 clipmap 漫游、位确定生成核、237fps@1280×720、RSS 243MB）；M2 侵蚀待启动
+- CI/CD：GitHub Actions 三平台矩阵（`cargo xtask gate` 全链 = 本地同一入口），14 项检查已实现 9 项，每项都有应当失败的对照样例
+- 本地跑：`cargo run -p strata-app`（视口）｜`cargo xtask gate`（本地检查）｜`cargo run -p strata-app -- --bench-render 90`（性能自检）
 
